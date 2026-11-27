@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery — Snake Catching By Kev</title>
+<meta name="description" content="Photos and videos from Snake Catching By Kev — snake catches, relocations and wildlife across the Bass Coast and South Gippsland.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="canonical" href="https://snakecatchingbykev.com.au/gallery.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #17253F;
+    --gold: #E8A63D;
+    --gold-deep: #C9882A;
+    --cream: #F5EFE2;
+    --cream-2: #EDE4D0;
+    --ink: #22201B;
+    --soft: #5E594E;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--cream); color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 17px; line-height: 1.6;
+  }
+  h1,h2,.btn,.brand { font-family: "Oswald", "Arial Narrow", system-ui, sans-serif; letter-spacing: 0.015em; }
+  img { max-width: 100%; display: block; }
+  a { color: var(--gold-deep); }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+
+  .topbar { background: var(--navy); color: var(--cream); position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+  .topbar .wrap { display: flex; align-items: center; gap: 14px; padding: 10px 20px; }
+  .topbar img { width: 46px; height: 46px; border-radius: 50%; }
+  .brand { font-weight: 700; font-size: 19px; text-transform: uppercase; line-height: 1.1; }
+  .brand small { display: block; color: var(--gold); font-size: 11px; letter-spacing: .12em; }
+  .topbar .btn { margin-left: auto; }
+  .brand a { color: inherit; text-decoration: none; }
+
+  .btn {
+    display: inline-block; background: var(--gold); color: var(--navy);
+    font-weight: 700; text-transform: uppercase; text-decoration: none;
+    padding: 12px 22px; border-radius: 6px; font-size: 17px;
+    box-shadow: 0 3px 0 var(--gold-deep);
+  }
+  .btn:active { transform: translateY(2px); box-shadow: none; }
+
+  .pagehead { background: var(--navy); color: #fff; padding: 36px 0 30px; }
+  .pagehead h1 { font-size: clamp(28px, 5vw, 42px); text-transform: uppercase; margin: 0 0 6px; }
+  .pagehead p { margin: 0; color: #C6CBD8; max-width: 60ch; }
+  .pagehead a.back { color: var(--gold); font-weight: 600; text-decoration: none; font-size: 15px; display: inline-block; margin-bottom: 10px; }
+
+  section { padding: 44px 0 60px; }
+
+  .gallery { columns: 3 240px; column-gap: 14px; }
+  .gallery a, .gallery .gitem { display: block; margin: 0 0 14px; break-inside: avoid; border-radius: 10px; overflow: hidden; position: relative; box-shadow: 0 2px 8px rgba(34,32,27,.12); }
+  .gallery img, .gallery video { width: 100%; display: block; }
+  .gallery figcaption {
+    position: absolute; left: 0; right: 0; bottom: 0; margin: 0;
+    padding: 22px 12px 10px; font-size: 13px; color: #fff;
+    background: linear-gradient(transparent, rgba(16,26,45,.85));
+  }
+  .gallery .vid { background: #000; }
+  .gallery .vid figcaption { position: static; background: var(--navy); padding: 9px 12px; }
+  .videotile {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--navy); color: var(--cream); text-decoration: none;
+    min-height: 170px; padding: 24px 18px; text-align: center; gap: 8px;
+  }
+  .videotile .play { width: 54px; height: 54px; border-radius: 50%; background: var(--gold); color: var(--navy); display: grid; place-items: center; font-size: 22px; padding-left: 4px; }
+  .videotile strong { font-family: "Oswald", system-ui, sans-serif; text-transform: uppercase; font-size: 17px; letter-spacing: .03em; }
+  .videotile span { font-size: 13.5px; color: #C6CBD8; }
+
+  .cta { background: var(--navy); color: var(--cream); text-align: center; padding: 44px 0; }
+  .cta h2 { color: #fff; font-size: clamp(22px, 4vw, 30px); text-transform: uppercase; margin: 0 0 16px; }
+  footer { background: #101a2d; color: #9FA8BC; font-size: 14px; }
+  footer .wrap { padding: 26px 20px; display: flex; flex-wrap: wrap; gap: 10px 30px; justify-content: space-between; }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  .call-fab { display: none; }
+  @media (max-width: 700px) {
+    .topbar .btn { padding: 10px 14px; font-size: 15px; }
+    .call-fab {
+      display: flex; position: fixed; right: 16px; bottom: 16px; z-index: 30;
+      background: var(--gold); color: var(--navy); border-radius: 999px;
+      padding: 15px 22px; font-weight: 800; text-decoration: none;
+      box-shadow: 0 6px 18px rgba(0,0,0,.35); font-family: "Oswald", system-ui, sans-serif;
+      text-transform: uppercase; font-size: 17px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <img src="images/logo-small.webp" alt="">
+    <div class="brand"><a href="./">Snake Catching By Kev</a><small>Bass Coast &amp; South Gippsland · 24/7</small></div>
+    <a class="btn" href="tel:+61422267151">Call 0422 267 151</a>
+  </div>
+</div>
+
+<div class="pagehead">
+  <div class="wrap">
+    <a class="back" href="./">← Back to home</a>
+    <h1>Photo &amp; Video Gallery</h1>
+    <p>Catches, releases and wildlife from around the Bass Coast — straight off Kev's phone, newest first.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="gallery" id="galleryGrid">
+      <a href="https://www.facebook.com/profile.php?id=61580798776194&sk=reels" target="_blank" rel="noopener" class="videotile"><span class="play">▶</span><strong>More on Facebook</strong><span>Follow Kev for every catch and release</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="wrap">
+    <h2>Seen a snake? Stay back — call Kev.</h2>
+    <a class="btn" href="tel:+61422267151">📞 0422 267 151</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>© Snake Catching By Kev · Wonthaggi VIC · ABN 44 019 374 434</div>
+    <div><a href="./">Home</a> · <a href="tel:+61422267151">0422 267 151</a> · <a href="https://www.facebook.com/profile.php?id=61580798776194">Facebook</a></div>
+  </div>
+</footer>
+
+<a class="call-fab" href="tel:+61422267151">📞 Call Kev</a>
+
+<script>
+fetch('gallery-data/gallery.json', {cache: 'no-cache'})
+  .then(r => r.json())
+  .then(items => {
+    items.sort((a, b) => (b.added || 0) - (a.added || 0));   // newest first
+    const grid = document.getElementById('galleryGrid');
+    items.forEach(it => {
+      let el;
+      if (it.type === 'video') {
+        el = document.createElement('div');
+        el.className = 'gitem vid';
+        const v = document.createElement('video');
+        v.src = it.src; v.controls = true; v.preload = 'metadata';
+        v.setAttribute('playsinline', '');
+        el.appendChild(v);
+      } else {
+        el = document.createElement('a');
+        el.className = 'gitem';
+        el.href = it.src; el.target = '_blank'; el.rel = 'noopener';
+        const img = document.createElement('img');
+        img.src = it.src; img.loading = 'lazy'; img.alt = it.caption || 'Gallery photo';
+        el.appendChild(img);
+      }
+      if (it.caption) {
+        const cap = document.createElement('figcaption');
+        cap.textContent = it.caption;
+        el.appendChild(cap);
+      }
+      grid.appendChild(el);
+    });
+  })
+  .catch(() => {});
+</script>
+
+</body>
+</html>

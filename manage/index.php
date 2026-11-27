@@ -244,7 +244,7 @@ $needs_setup = !cfg();
 <?php else: ?>
   <div class="card">
     <h1>Add to your gallery</h1>
-    <p class="hint">Straight from your phone — pick photos or videos from your camera roll. They appear on the website right away.</p>
+    <p class="hint">Straight from your phone — pick photos or videos from your camera roll. Everything goes on your <a href="../gallery.html">Gallery page</a> right away, and your 3 newest videos also show on the home page.</p>
     <form id="upform" method="post" enctype="multipart/form-data">
       <input type="hidden" name="action" value="upload">
       <input type="hidden" name="csrf" value="<?=csrf()?>">

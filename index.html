@@ -110,26 +110,10 @@
   .towns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
   .towns span { background: #fff; border: 1px solid var(--cream-2); border-radius: 999px; padding: 6px 14px; font-size: 14.5px; font-weight: 600; color: var(--navy); }
 
-  /* Gallery */
-  .gallery { columns: 3 240px; column-gap: 14px; }
-  .gallery a, .gallery .gitem { display: block; margin: 0 0 14px; break-inside: avoid; border-radius: 10px; overflow: hidden; position: relative; box-shadow: 0 2px 8px rgba(34,32,27,.12); }
-  .gallery img, .gallery video { width: 100%; display: block; transition: transform .25s ease; }
-  .gallery a:hover img { transform: scale(1.03); }
-  .gallery .vid { background: #000; }
-  .gallery .vid figcaption { position: static; background: var(--navy); padding: 9px 12px; }
-  .gallery figcaption {
-    position: absolute; left: 0; right: 0; bottom: 0; margin: 0;
-    padding: 22px 12px 10px; font-size: 13px; color: #fff;
-    background: linear-gradient(transparent, rgba(16,26,45,.85));
-  }
-  .videotile {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    background: var(--navy); color: var(--cream); text-decoration: none;
-    min-height: 170px; padding: 24px 18px; text-align: center; gap: 8px;
-  }
-  .videotile .play { width: 54px; height: 54px; border-radius: 50%; background: var(--gold); color: var(--navy); display: grid; place-items: center; font-size: 22px; padding-left: 4px; }
-  .videotile strong { font-family: "Oswald", system-ui, sans-serif; text-transform: uppercase; font-size: 17px; letter-spacing: .03em; }
-  .videotile span { font-size: 13.5px; color: #C6CBD8; }
+  /* Latest videos */
+  .card video { width: 100%; display: block; background: #000; aspect-ratio: 16/10; object-fit: contain; }
+  .morebar { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+  .btn.alt2 { background: var(--cream-2); color: var(--navy); box-shadow: 0 3px 0 #D6CBB2; }
 
   /* About */
   .about { display: grid; gap: 30px; grid-template-columns: 1fr; align-items: center; }
@@ -254,45 +238,49 @@
   </div>
 </section>
 
-<section id="gallery">
+<section id="videos">
   <div class="wrap">
-    <p class="kicker">Gallery</p>
-    <h2>Out on the job — and off it</h2>
-    <p class="sub">A few of the animals Kev has caught, relocated, or simply admired. Tap any photo to see it full size.</p>
-    <div class="gallery" id="galleryGrid">
-      <a href="https://www.facebook.com/profile.php?id=61580798776194&sk=reels" target="_blank" rel="noopener" class="videotile"><span class="play">▶</span><strong>Watch Kev's videos</strong><span>Catches, releases and snake facts — on Facebook</span></a>
+    <p class="kicker">Fresh from the field</p>
+    <h2>Kev's latest videos</h2>
+    <p class="sub">The newest catches and releases, straight off Kev's phone. The full collection of photos and videos lives in the gallery.</p>
+    <div class="cards" id="latestGrid"></div>
+    <div class="morebar">
+      <a class="btn" href="gallery.html">📸 View the full gallery</a>
+      <a class="btn alt2" href="https://www.facebook.com/profile.php?id=61580798776194&sk=reels" target="_blank" rel="noopener">▶ More videos on Facebook</a>
     </div>
   </div>
 </section>
 <script>
-/* Gallery items live in gallery-data/gallery.json, managed by Kev at /manage/ */
+/* Latest 3 videos from the gallery Kev manages at /manage/ (falls back to newest photos) */
 fetch('gallery-data/gallery.json', {cache: 'no-cache'})
   .then(r => r.json())
   .then(items => {
-    const grid = document.getElementById('galleryGrid');
-    items.forEach(it => {
-      let el;
+    items.sort((a, b) => (b.added || 0) - (a.added || 0));
+    let latest = items.filter(i => i.type === 'video').slice(0, 3);
+    if (!latest.length) latest = items.slice(0, 3);
+    const grid = document.getElementById('latestGrid');
+    latest.forEach(it => {
+      const card = document.createElement('div');
+      card.className = 'card';
       if (it.type === 'video') {
-        el = document.createElement('div');
-        el.className = 'gitem vid';
         const v = document.createElement('video');
         v.src = it.src; v.controls = true; v.preload = 'metadata';
         v.setAttribute('playsinline', '');
-        el.appendChild(v);
+        card.appendChild(v);
       } else {
-        el = document.createElement('a');
-        el.className = 'gitem';
-        el.href = it.src; el.target = '_blank'; el.rel = 'noopener';
         const img = document.createElement('img');
         img.src = it.src; img.loading = 'lazy'; img.alt = it.caption || 'Gallery photo';
-        el.appendChild(img);
+        card.appendChild(img);
       }
       if (it.caption) {
-        const cap = document.createElement('figcaption');
-        cap.textContent = it.caption;
-        el.appendChild(cap);
+        const pad = document.createElement('div');
+        pad.className = 'pad';
+        const p = document.createElement('p');
+        p.textContent = it.caption;
+        pad.appendChild(p);
+        card.appendChild(pad);
       }
-      grid.appendChild(el);
+      grid.appendChild(card);
     });
   })
   .catch(() => {});
