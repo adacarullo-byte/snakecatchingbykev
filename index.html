@@ -60,7 +60,12 @@
   .topbar img { width: 46px; height: 46px; border-radius: 50%; }
   .brand { font-weight: 700; font-size: 19px; text-transform: uppercase; line-height: 1.1; }
   .brand small { display: block; color: var(--gold); font-size: 11px; letter-spacing: .12em; }
-  .topbar .btn { margin-left: auto; }
+  .topbar .navlink {
+    margin-left: auto; color: var(--gold); text-decoration: none;
+    font-family: "Oswald", "Arial Narrow", system-ui, sans-serif;
+    font-weight: 700; text-transform: uppercase; font-size: 16px; letter-spacing: .05em;
+    border-bottom: 2px solid var(--gold); padding-bottom: 1px;
+  }
 
   .btn {
     display: inline-block; background: var(--gold); color: var(--navy);
@@ -79,6 +84,8 @@
   h1 { font-size: clamp(30px, 6vw, 50px); text-transform: uppercase; margin: 0 0 10px; line-height: 1.1; text-wrap: balance; }
   .hero p.lead { font-size: clamp(17px, 2.5vw, 21px); margin: 0 auto 26px; max-width: 46ch; color: #E9E4D8; }
   .hero .phone-note { margin-top: 14px; font-size: 15px; color: var(--gold); font-weight: 600; letter-spacing: .04em; }
+  .hero-gallery { margin-top: 22px; }
+  .hero-gallery a { color: #fff; font-weight: 600; font-size: 16px; text-decoration: none; border-bottom: 2px solid var(--gold); padding-bottom: 2px; }
 
   /* Trust bar */
   .trust { background: var(--gold); color: var(--navy); }
@@ -132,6 +139,8 @@
   .call-fab { display: none; }
   @media (max-width: 700px) {
     .topbar .btn { padding: 10px 14px; font-size: 15px; }
+    .topbar .brand { display: none; }
+    .topbar .navlink { margin-left: auto; }
     .call-fab {
       display: flex; position: fixed; right: 16px; bottom: 16px; z-index: 30;
       background: var(--gold); color: var(--navy); border-radius: 999px;
@@ -148,6 +157,7 @@
   <div class="wrap">
     <img src="images/logo-small.webp" alt="" width="46" height="46">
     <div class="brand">Snake Catching By Kev<small>Bass Coast &amp; South Gippsland · 24/7</small></div>
+    <a class="navlink" href="gallery.html">Gallery</a>
     <a class="btn" href="tel:+61422267151">Call 0422 267 151</a>
   </div>
 </div>
@@ -160,6 +170,7 @@
     <p class="lead">Professional, prompt snake catching and relocation across the Bass Coast and South Gippsland. Fully government licensed, registered, trained and insured. Available 24 hours, 7 days.</p>
     <a class="btn big" href="tel:+61422267151">📞 0422 267 151</a>
     <div class="phone-note">24/7 — nights, weekends and public holidays</div>
+    <div class="hero-gallery"><a href="gallery.html">📸 See Kev's latest catches — photo &amp; video gallery →</a></div>
   </div>
 </div>
 
@@ -241,8 +252,8 @@
 <section id="videos">
   <div class="wrap">
     <p class="kicker">Fresh from the field</p>
-    <h2>Kev's latest videos</h2>
-    <p class="sub">The newest catches and releases, straight off Kev's phone. The full collection of photos and videos lives in the gallery.</p>
+    <h2>Latest from Kev</h2>
+    <p class="sub">The three newest photos and videos, straight off Kev's phone. The full collection lives in the gallery.</p>
     <div class="cards" id="latestGrid"></div>
     <div class="morebar">
       <a class="btn" href="gallery.html">📸 View the full gallery</a>
@@ -256,8 +267,7 @@ fetch('gallery-data/gallery.json', {cache: 'no-cache'})
   .then(r => r.json())
   .then(items => {
     items.sort((a, b) => (b.added || 0) - (a.added || 0));
-    let latest = items.filter(i => i.type === 'video').slice(0, 3);
-    if (!latest.length) latest = items.slice(0, 3);
+    const latest = items.slice(0, 3);   // newest 3 uploads, photos or videos
     const grid = document.getElementById('latestGrid');
     latest.forEach(it => {
       const card = document.createElement('div');
@@ -297,7 +307,7 @@ fetch('gallery-data/gallery.json', {cache: 'no-cache'})
 <footer>
   <div class="wrap">
     <div>© Snake Catching By Kev · Wonthaggi VIC · ABN 44 019 374 434</div>
-    <div><a href="tel:+61422267151">0422 267 151</a> · <a href="mailto:snakecatchingbykev@gmail.com">snakecatchingbykev@gmail.com</a> · <a href="https://www.facebook.com/profile.php?id=61580798776194">Facebook</a></div>
+    <div><a href="gallery.html">Gallery</a> · <a href="tel:+61422267151">0422 267 151</a> · <a href="mailto:snakecatchingbykev@gmail.com">snakecatchingbykev@gmail.com</a> · <a href="https://www.facebook.com/profile.php?id=61580798776194">Facebook</a></div>
   </div>
 </footer>
 

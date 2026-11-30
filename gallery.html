@@ -36,8 +36,13 @@
   .topbar img { width: 46px; height: 46px; border-radius: 50%; }
   .brand { font-weight: 700; font-size: 19px; text-transform: uppercase; line-height: 1.1; }
   .brand small { display: block; color: var(--gold); font-size: 11px; letter-spacing: .12em; }
-  .topbar .btn { margin-left: auto; }
   .brand a { color: inherit; text-decoration: none; }
+  .topbar .navlink {
+    margin-left: auto; color: var(--gold); text-decoration: none;
+    font-family: "Oswald", "Arial Narrow", system-ui, sans-serif;
+    font-weight: 700; text-transform: uppercase; font-size: 16px; letter-spacing: .05em;
+    border-bottom: 2px solid var(--gold); padding-bottom: 1px;
+  }
 
   .btn {
     display: inline-block; background: var(--gold); color: var(--navy);
@@ -82,6 +87,8 @@
   .call-fab { display: none; }
   @media (max-width: 700px) {
     .topbar .btn { padding: 10px 14px; font-size: 15px; }
+    .topbar .brand { display: none; }
+    .topbar .navlink { margin-left: auto; }
     .call-fab {
       display: flex; position: fixed; right: 16px; bottom: 16px; z-index: 30;
       background: var(--gold); color: var(--navy); border-radius: 999px;
@@ -98,6 +105,7 @@
   <div class="wrap">
     <img src="images/logo-small.webp" alt="">
     <div class="brand"><a href="./">Snake Catching By Kev</a><small>Bass Coast &amp; South Gippsland · 24/7</small></div>
+    <a class="navlink" href="./">Home</a>
     <a class="btn" href="tel:+61422267151">Call 0422 267 151</a>
   </div>
 </div>
